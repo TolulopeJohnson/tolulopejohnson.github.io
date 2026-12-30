@@ -533,6 +533,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--bg)}
 /* sky switch + music */
 .street[data-mood=day] .shade,.street[data-mood=morning] .shade{background:linear-gradient(90deg,rgba(10,5,18,.5),rgba(10,5,18,.1) 55%,transparent 70%),linear-gradient(180deg,rgba(10,5,18,.3),transparent 30%,transparent 45%,rgba(10,5,18,.88))}
 .street .shade{transition:background .8s}
+/* lighter glass when the device needs the frames */
+.street.lite .hud,.street.lite .skybar,.street.lite .status,.street.lite .jam,.street.lite .hint{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(14,8,22,.86)}
 .skybar{position:absolute;top:16px;right:16px;z-index:3;display:flex;align-items:center;gap:10px;background:rgba(12,6,20,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 6px 6px 14px;font-size:13px;color:#fff}
 .skybar #skyNow{white-space:nowrap;color:rgba(255,255,255,.85)}
 .skyb{display:flex;gap:2px}
@@ -955,7 +957,8 @@ Promise.all(['videos.json','graphics.json','photos.json'].map(u=>fetch(u).then(r
 
  import('./js/street.js').then(m=>{
   let curNext=null;
-  const s=m.startStreet(cv,{items:B,mobile:mob,onPick:go,
+  const qf=new URLSearchParams(location.search).get('q');
+  const s=m.startStreet(cv,{items:B,mobile:mob,onPick:go,quality:qf!=null&&/^[0-3]$/.test(qf)?+qf:null,onQuality:q=>{$('top').classList.toggle('lite',q<=1||mob)},
    onHover:(it,x,y)=>{if(!it){tip.classList.remove('on');return}tip.innerHTML=`<b>${esc(it.t)}</b><span>${it.go.v?'▶ Play the film':'Open the project →'}</span>`;tip.style.left=x+'px';tip.style.top=y+'px';tip.classList.add('on')},
    onFlash:()=>{if(!calm){const b=$('bolt');b.classList.remove('go');void b.offsetWidth;b.classList.add('go')}thunder()},
    onFrame:f=>{$('kmh').textContent=f.kmh;$('arc').setAttribute('stroke-dasharray',`${Math.min(100,f.kmh/1.8)} 100`);if(f.next&&f.next!==curNext){curNext=f.next;$('nextB').textContent=f.next.t+' →'}$('seen').textContent=`Work spotted ${f.seen}/${f.total}`;if(eng&&ac)eng.frequency.setTargetAtTime(42+f.kmh*.55,ac.currentTime,.3)}});
@@ -1003,7 +1006,7 @@ Promise.all(['videos.json','graphics.json','photos.json'].map(u=>fetch(u).then(r
   const skipW=()=>{if(!gate.classList.contains('off'))closeGate(false)};
   if(!seenGate&&scrollY<50){gate.hidden=false;$('kick').focus();$('kick').onclick=()=>closeGate(true);$('skipg').onclick=()=>{closeGate(false);document.getElementById('intro').scrollIntoView({behavior:'smooth'})};addEventListener('wheel',skipW,{passive:true});addEventListener('touchmove',skipW,{passive:true});addEventListener('keydown',e=>{if(e.key==='Escape')skipW()})}
   else s.intro();
- }).catch(()=>{cv.remove();$('hud')?.remove()});}
+ }).catch(err=>{console.error('STREETFAIL',err&&err.stack);cv.remove();$('hud')?.remove()});}
 /* reel */
 const rb=$('rbox'),rv=$('rv');
 new IntersectionObserver(es=>{if(es[0].isIntersecting){if(rv.paused&&!$('lb').classList.contains('open')){rv.preload='auto';rv.play().catch(()=>{})}}else{rv.pause();if(rb.classList.contains('playing')){rb.classList.remove('playing');rv.muted=true;rv.controls=false;rv.loop=true}}},{threshold:.3}).observe(rb);
