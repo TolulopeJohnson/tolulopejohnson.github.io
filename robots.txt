@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://soultoluene.github.io/sitemap.xml
