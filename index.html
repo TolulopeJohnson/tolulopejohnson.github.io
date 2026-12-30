@@ -496,9 +496,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--bg)}
 .street .ovl a,.street .ovl button{pointer-events:auto}
 .street .status{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff;backdrop-filter:blur(8px)}
 .street h1{font-size:clamp(52px,8vw,128px);letter-spacing:-.055em;text-shadow:0 4px 40px rgba(0,0,0,.5)}
-.street h1 .rot{display:inline-grid;vertical-align:bottom;overflow:hidden;height:1.02em}
-.street h1 .rot span{grid-area:1/1;color:var(--acc);transform:translateY(105%);transition:transform .7s cubic-bezier(.7,0,.2,1)}
-.street h1 .rot span.on{transform:none}.street h1 .rot span.out{transform:translateY(-105%)}
+.street h1 .rot{display:inline-grid;vertical-align:bottom;overflow:hidden;clip-path:inset(0);height:1.02em}
+.street h1 .rot span{grid-area:1/1;color:var(--acc);opacity:0;transform:translateY(45%);transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .35s}
+.street h1 .rot span.on{opacity:1;transform:none;transition-delay:.12s}.street h1 .rot span.out{opacity:0;transform:translateY(-45%);transition-delay:0s}
 .street .sub{font-size:clamp(17px,1.5vw,20px);color:rgba(255,255,255,.8);max-width:520px;margin:18px 0 26px}
 .street .btns{display:flex;flex-wrap:wrap;gap:12px}
 .street .btn.ghost{border-color:rgba(255,255,255,.45);color:#fff;backdrop-filter:blur(6px)}
@@ -586,9 +586,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--bg)}
 </div></header>
 
 <main>
-<section class="street" id="top" aria-label="A Lagos street with billboards of my work, in your local time and weather">
+<section class="street" id="top" aria-label="A rainy Lagos night street with billboards of my work">
  <canvas id="street" aria-hidden="true"></canvas><div class="shade"></div>
- <div class="skybar" id="skybar"><span id="skyNow">Lagos street</span><div class="skyb" role="group" aria-label="Change the time of day and weather"><button type="button" data-s="auto" class="on" aria-pressed="true" title="Follow your local time and weather"><span class="ic">📍</span><span class="tx"> Live</span></button><button type="button" data-s="morning" aria-pressed="false" title="Morning"><span class="ic">🌅</span><span class="tx"> Morning</span></button><button type="button" data-s="day" aria-pressed="false" title="Day"><span class="ic">☀️</span><span class="tx"> Day</span></button><button type="button" data-s="evening" aria-pressed="false" title="Sunset"><span class="ic">🌇</span><span class="tx"> Sunset</span></button><button type="button" data-s="night" aria-pressed="false" title="Night"><span class="ic">🌙</span><span class="tx"> Night</span></button><button type="button" data-r aria-pressed="false" title="Rain on or off"><span class="ic">🌧️</span><span class="tx"> Rain</span></button></div></div>
  <div class="jam" id="jamP"><div class="jh"><div><b>Naija drive playlist</b><span>Hot Hits Naija on Spotify</span></div><button type="button" id="jamX" aria-label="Close the music player">✕</button></div><div id="jamF"></div><p class="note">Plays while you’re on the street, pauses when you scroll on. Log in to Spotify for full songs.</p></div>
  <div class="ovl"><div class="wrap">
   <div><div class="status"><i></i>Taking on new projects and roles</div>
@@ -604,7 +603,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--bg)}
  </div></div>
 </section>
 <div class="tip" id="tip" role="status"></div>
-<div class="gate" id="gate" hidden><div class="gin"><span class="mono" id="gateNow">Lagos · tonight</span><h2>Every billboard on this street is <span class="serif acc">my work.</span></h2><p>Hop in. I’ll drive you through it.</p><button class="btn acc big" id="kick" type="button">🛺 Kick-start the keke</button><button class="skipg" id="skipg" type="button">Skip, just show me the site</button></div></div>
+<div class="gate" id="gate" hidden><div class="gin"><span class="mono">Lagos · 11:47 PM · heavy rain</span><h2>Every billboard on this street is <span class="serif acc">my work.</span></h2><p>Hop in. I’ll drive you through it.</p><button class="btn acc big" id="kick" type="button">🛺 Kick-start the keke</button><button class="skipg" id="skipg" type="button">Skip, just show me the site</button></div></div>
 <div class="bolt" id="bolt" aria-hidden="true"></div>
 
 <section class="hero" id="intro"><div class="wrap">
@@ -957,7 +956,7 @@ Promise.all(['videos.json','graphics.json','photos.json'].map(u=>fetch(u).then(r
  const thunder=()=>{if(!ac||!soundOn)return;const t=ac.currentTime+.35+Math.random()*.6,s=ac.createBufferSource();s.buffer=noise(3);const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=180;const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.9,t+.08);g.gain.exponentialRampToValueAtTime(.001,t+2.8);s.connect(f).connect(g).connect(master);s.start(t);s.stop(t+3)};
  const rev=()=>{if(!ac)return;const t=ac.currentTime;eng.frequency.cancelScheduledValues(t);eng.frequency.setValueAtTime(40,t);eng.frequency.linearRampToValueAtTime(120,t+.5);eng.frequency.linearRampToValueAtTime(70,t+1.1);eng.frequency.linearRampToValueAtTime(50,t+1.8)};
 
- import('./js/street.js?v=20261230c').then(m=>{
+ import('./js/street.js?v=20261230d').then(m=>{
   let curNext=null;
   const qf=new URLSearchParams(location.search).get('q');
   const s=m.startStreet(cv,{items:B,mobile:mob,onPick:go,quality:qf!=null&&/^[0-3]$/.test(qf)?+qf:null,onQuality:q=>{$('top').classList.toggle('lite',q<=1||mob)},
@@ -966,25 +965,8 @@ Promise.all(['videos.json','graphics.json','photos.json'].map(u=>fetch(u).then(r
    onFrame:f=>{$('kmh').textContent=f.kmh;$('arc').setAttribute('stroke-dasharray',`${Math.min(100,f.kmh/1.8)} 100`);if(f.next&&f.next!==curNext){curNext=f.next;$('nextB').textContent=f.next.t+' →'}$('seen').textContent=`Work spotted ${f.seen}/${f.total}`;if(eng&&ac)eng.frequency.setTargetAtTime(42+f.kmh*.55,ac.currentTime,.3)}});
   if(!s){cv.remove();$('hud').remove();return}
   $('nextB').onclick=()=>curNext&&go(curNext);
-  /* sky: the visitor's own clock and weather, or their pick */
-  const part=h=>h>=5&&h<10?'morning':h>=10&&h<17?'day':h>=17&&h<20?'evening':'night';
-  const names={morning:'Morning',day:'Daytime',evening:'Sunset',night:'Night'};
-  let city=(Intl.DateTimeFormat().resolvedOptions().timeZone||'').split('/').pop().replace(/_/g,' ')||'';
-  let wx=null,pick='auto',rainPick=null;
-  const clock=()=>new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
-  const apply=n=>{const t=pick==='auto'?part(new Date().getHours()):pick;const r=rainPick!==null?rainPick:pick==='auto'?!!(wx&&wx.rain):t==='night';
-   s.sky(t,r,n||calm);$('top').dataset.mood=r&&t!=='night'?'rain':t;if(calm)setTimeout(()=>s.still(),60);rainOn=r;if(rainG&&ac)rainG.gain.setTargetAtTime(r?.16:0,ac.currentTime,.6);
-   const w=r?'raining':wx&&pick==='auto'?wx.label:'';
-   const where=pick==='auto'&&city?city+' · ':'';
-   $('skyNow').textContent=pick==='auto'?`${where}${clock()}${w?' · '+w:''}`:`${names[t]}${r?' · rain':''}`;
-   $('gateNow').textContent=`${city||'Lagos'} · ${clock()} · ${w||names[t].toLowerCase()}`;
-   document.querySelectorAll('.skyb [data-s]').forEach(b=>{const k=b.dataset.s,on=k==='auto'?false:k===t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);if(k==='auto'){b.classList.toggle('live',pick==='auto');b.setAttribute('aria-pressed',pick==='auto')}});
-   const rb=document.querySelector('.skyb [data-r]');rb.classList.toggle('on',r);rb.setAttribute('aria-pressed',r)};
-  document.querySelectorAll('.skyb [data-s]').forEach(b=>b.onclick=()=>{pick=b.dataset.s;rainPick=null;apply()});
-  document.querySelector('.skyb [data-r]').onclick=()=>{rainPick=!s.mood.rain;apply()};
-  apply(true);setInterval(()=>{if(pick==='auto')apply()},60000);
-  const codes=c=>c>=95?['storm',1]:c>=80?['showers',1]:c>=71&&c<=77||c>=85?['snow',1]:c>=51?['rain',1]:c>=45?['foggy',0]:c>=2?['cloudy',0]:['clear',0];
-  fetch('https://get.geojs.io/v1/ip/geo.json').then(r=>r.json()).then(g=>{if(g.city)city=g.city;apply();return fetch(`https://api.open-meteo.com/v1/forecast?latitude=${(+g.latitude).toFixed(2)}&longitude=${(+g.longitude).toFixed(2)}&current=weather_code`)}).then(r=>r.json()).then(d=>{const[label,rain]=codes(d.current.weather_code);wx={label,rain:!!rain};apply()}).catch(()=>{});
+  /* always the rainy neon night */
+  s.sky('night',true,true);if(calm)setTimeout(()=>s.still(),60);
   /* music: clean Hot Hits Naija tracks, never the same song twice, plays while the street is on screen */
   const TRK=['37BTNKEaW6aUvsKH3O2UUt','7hiRlw64LXcHpGAVJ6eUzv','36PS8XCemqmPvigIL8S40B','0kvKYB3JR9tGV4niaLf7gt','2SKuiB4czNhIdk8Ng0DoRn','5WTj1jVzufTuSzFMyjy60M','6kMwAwNJWywcboIgAMNrrd','6j6BUfZgqVTq7edXZuq4mG','4eoMiy8Cyo6r8OC3PUhQVr','6Ij5Y32zabDFN4C5QAJpeH','3BAX31tSxJHNbxcEh3Hjum','7KnCGA0gIxaBlLcqzcqwVZ','61gqqjEpcuuPgZBnONp8vb','29lRRXMfpgZCVKib8gFLEU','5Ca1fyuX04EKHCc8Cnb791','7aCW8Q337ACIFUmziqKGQd','0Q1bMs3xLQiDEeaneehdxv','2njWzPDRRhsXOUhiA42e62','1qObCJRmQydvmwO6Z0BMbK','0qlu7Te2J2BuAGFcwb3rjn','2aLQ89nVUJgLjn3tlmjaxN'];
   const jam=$('jam'),jp=$('jamP');let ctl=null,ctlReady=null,mWant=false,mPlaying=false,mAuto=false,mOff=false,curT=null,ended=false;
