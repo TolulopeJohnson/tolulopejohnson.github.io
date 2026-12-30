@@ -955,7 +955,7 @@ Promise.all(['videos.json','graphics.json','photos.json'].map(u=>fetch(u).then(r
  const thunder=()=>{if(!ac||!soundOn)return;const t=ac.currentTime+.35+Math.random()*.6,s=ac.createBufferSource();s.buffer=noise(3);const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=180;const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.9,t+.08);g.gain.exponentialRampToValueAtTime(.001,t+2.8);s.connect(f).connect(g).connect(master);s.start(t);s.stop(t+3)};
  const rev=()=>{if(!ac)return;const t=ac.currentTime;eng.frequency.cancelScheduledValues(t);eng.frequency.setValueAtTime(40,t);eng.frequency.linearRampToValueAtTime(120,t+.5);eng.frequency.linearRampToValueAtTime(70,t+1.1);eng.frequency.linearRampToValueAtTime(50,t+1.8)};
 
- import('./js/street.js').then(m=>{
+ import('./js/street.js?v=20261230b').then(m=>{
   let curNext=null;
   const qf=new URLSearchParams(location.search).get('q');
   const s=m.startStreet(cv,{items:B,mobile:mob,onPick:go,quality:qf!=null&&/^[0-3]$/.test(qf)?+qf:null,onQuality:q=>{$('top').classList.toggle('lite',q<=1||mob)},
