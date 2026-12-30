@@ -1,5 +1,5 @@
 window.CASES=[
-{id:'tentrade',kicker:'In-house · TenTrade Africa',title:'TenTrade Africa',client:'TenTrade Africa',
+{id:'tentrade',kicker:'Trading · Nigeria, Ghana & Cyprus',title:'TenTrade Africa',client:'TenTrade Africa',
  cover:'ph-ocof-keynote-hall.jpg',heroLoop:'ocof-film',heroVideo:'ocof-film',
  teaser:'The whole creative engine of a trading brand across Nigeria, Ghana and Cyprus: campaigns, films, a conference, a football kit and a global ambassador.',
  lead:'I’m TenTrade Africa’s Senior Creative Designer. If you have seen TenTrade online in Nigeria, Ghana or Cyprus, you have most likely seen my work.',
