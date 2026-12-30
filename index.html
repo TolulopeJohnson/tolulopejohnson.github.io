@@ -997,9 +997,7 @@ Promise.all(['videos.json','graphics.json','photos.json'].map(u=>fetch(u).then(r
   window.__music={pause:mPause,resume:mResume,get state(){return{playing:mPlaying,autoPaused:mAuto,track:curT}}};
   const openJam=on=>{jp.classList.toggle('show',on);jp.hidden=false;jam.classList.toggle('on',on||mPlaying);if(on){mOff=false;mStart()}};
   jam.onclick=()=>openJam(!jp.classList.contains('show'));$('jamX').onclick=()=>openJam(false);
-  /* start on the visitor's first tap, click or key (browsers only allow sound after one) */
-  const firstGo=()=>{removeEventListener('pointerdown',firstGo,true);removeEventListener('keydown',firstGo,true);if(inView)mStart()};
-  addEventListener('pointerdown',firstGo,true);addEventListener('keydown',firstGo,true);
+
   /* controls */
   const act=(k,on)=>{if(k==='left'&&on)s.lane(-1);if(k==='right'&&on)s.lane(1);if(k==='boost')s.boost(on);if(k==='horn'&&on){s.horn();beep()}};
   document.querySelectorAll('.keys [data-k]').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();b.classList.add('on');act(k,true)});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>{b.classList.remove('on');if(k==='boost')act(k,false)}))});
