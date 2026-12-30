@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /press/
 
 Sitemap: https://soultoluene.github.io/sitemap.xml
