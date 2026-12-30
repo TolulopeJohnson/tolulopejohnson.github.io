@@ -1,18 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>
-/* Large films are stored in parts; this joins them back into one full-quality video when played. */
-(()=>{const S={"v/figo-ambassador.mp4": 2, "v/football.mp4": 2, "v/globaltrader.mp4": 2, "v/m-nova1.mp4": 2, "v/m-shareadvantage.mp4": 2, "v/nc-newnew.mp4": 2, "v/obasi-african-trader.mp4": 2, "v/obasi-md.mp4": 2, "v/ocof-ademola.mp4": 2, "v/ocof-film.mp4": 4, "v/partnership.mp4": 2, "v/showreel.mp4": 3, "v/speakers.mp4": 2, "v/winner-story.mp4": 6, "v/youfanly-recap.mp4": 2},cache={},norm=u=>{if(typeof u!=='string')return null;const m=u.match(/(?:^|\/)(v\/[^?#]+\.mp4)$/);return m&&S[m[1]]?m[1]:null};
-const load=p=>cache[p]||(cache[p]=Promise.all(Array.from({length:S[p]},(_,k)=>fetch(p+'.p'+k).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}))).then(b=>URL.createObjectURL(new Blob(b,{type:'video/mp4'}))));
-const d=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,'src'),pl=HTMLMediaElement.prototype.play;
-const swap=(el,u)=>{const p=norm(u);if(!p)return false;el.__want=p;el.__pend=load(p).then(b=>{if(el.__want!==p)return;d.set.call(el,b);el.__pend=null;if(el.__play||el.autoplay)pl.call(el).catch(()=>{})});return true};
-Object.defineProperty(HTMLMediaElement.prototype,'src',{configurable:true,get:d.get,set(v){this.__play=false;if(!swap(this,v)){this.__want=null;d.set.call(this,v)}}});
-HTMLMediaElement.prototype.play=function(){if(this.__pend){this.__play=true;return this.__pend.then(()=>{})}return pl.call(this)};
-const sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if(n==='src'&&this instanceof HTMLMediaElement&&swap(this,v))return;if(n==='src'&&this instanceof HTMLSourceElement&&norm(v)&&this.parentNode){swap(this.parentNode,v);return}return sa.call(this,n,v)};
-const fix=el=>{if(el.nodeType!==1)return;const t=[el,...(el.querySelectorAll?el.querySelectorAll('video[src],audio[src],source[src]'):[])];for(const x of t){const v=x.getAttribute&&x.getAttribute('src');if(!v||!norm(v))continue;if(x.tagName==='SOURCE'){if(x.parentNode){x.removeAttribute('src');swap(x.parentNode,v)}}else if(x instanceof HTMLMediaElement){x.removeAttribute('src');swap(x,v)}}};
-new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(fix))).observe(document.documentElement,{childList:true,subtree:true});
-document.addEventListener('DOMContentLoaded',()=>fix(document.body));})();
-</script>
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tolulope Johnson — Designer, Motion &amp; Film</title>
