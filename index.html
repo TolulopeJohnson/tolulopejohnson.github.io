@@ -542,13 +542,15 @@ footer a{text-decoration:none}footer a:hover{color:var(--bg)}
 .skyb button:hover{background:rgba(255,255,255,.14)}
 .skyb button.on{background:#fff;color:var(--ink)}
 .skyb button[data-r].on{background:#5aa9ff;color:#fff}
+.skyb button.live{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)}
 .skyb .ic{font-size:14px}
 .jam{position:absolute;right:16px;top:70px;z-index:4;width:min(360px,calc(100% - 32px));background:rgba(12,6,20,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:10px;color:#fff;box-shadow:0 20px 50px rgba(0,0,0,.4)}
-.jam[hidden]{display:none}
+.jam[hidden]{display:none}.jam:not(.show){visibility:hidden;pointer-events:none;opacity:0}.jam{transition:opacity .2s}
 .jam .jh{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 8px;font-size:13px}
 .jam .jh span{color:rgba(255,255,255,.6);font-size:11.5px;display:block}
 .jam .jh button{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff}
 .jam iframe{display:block;width:100%;height:152px;border:0;border-radius:12px;background:#121212}
+.jam .note{font-size:11px;color:rgba(255,255,255,.55);margin:8px 4px 0}
 .keys #jam{flex:0 0 44px}
 @media(max-width:900px){.keys .kt{display:none}.keys #jam,.keys #snd{flex:1}}
 .keys #jam.on{background:#1DB954;border-color:#1DB954}
@@ -586,8 +588,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--bg)}
 <main>
 <section class="street" id="top" aria-label="A Lagos street with billboards of my work, in your local time and weather">
  <canvas id="street" aria-hidden="true"></canvas><div class="shade"></div>
- <div class="skybar" id="skybar"><span id="skyNow">Lagos street</span><div class="skyb" role="group" aria-label="Change the time of day and weather"><button type="button" data-s="auto" class="on" aria-pressed="true" title="Your local time and weather"><span class="ic">📍</span><span class="tx"> Auto</span></button><button type="button" data-s="morning" aria-pressed="false" title="Morning"><span class="ic">🌅</span><span class="tx"> Morning</span></button><button type="button" data-s="day" aria-pressed="false" title="Day"><span class="ic">☀️</span><span class="tx"> Day</span></button><button type="button" data-s="evening" aria-pressed="false" title="Sunset"><span class="ic">🌇</span><span class="tx"> Sunset</span></button><button type="button" data-s="night" aria-pressed="false" title="Night"><span class="ic">🌙</span><span class="tx"> Night</span></button><button type="button" data-r aria-pressed="false" title="Rain on or off"><span class="ic">🌧️</span><span class="tx"> Rain</span></button></div></div>
- <div class="jam" id="jamP" hidden><div class="jh"><div><b>Naija drive playlist</b><span>Hot Hits Naija on Spotify</span></div><button type="button" id="jamX" aria-label="Close the music player">✕</button></div><div id="jamF"></div></div>
+ <div class="skybar" id="skybar"><span id="skyNow">Lagos street</span><div class="skyb" role="group" aria-label="Change the time of day and weather"><button type="button" data-s="auto" class="on" aria-pressed="true" title="Follow your local time and weather"><span class="ic">📍</span><span class="tx"> Live</span></button><button type="button" data-s="morning" aria-pressed="false" title="Morning"><span class="ic">🌅</span><span class="tx"> Morning</span></button><button type="button" data-s="day" aria-pressed="false" title="Day"><span class="ic">☀️</span><span class="tx"> Day</span></button><button type="button" data-s="evening" aria-pressed="false" title="Sunset"><span class="ic">🌇</span><span class="tx"> Sunset</span></button><button type="button" data-s="night" aria-pressed="false" title="Night"><span class="ic">🌙</span><span class="tx"> Night</span></button><button type="button" data-r aria-pressed="false" title="Rain on or off"><span class="ic">🌧️</span><span class="tx"> Rain</span></button></div></div>
+ <div class="jam" id="jamP"><div class="jh"><div><b>Naija drive playlist</b><span>Hot Hits Naija on Spotify</span></div><button type="button" id="jamX" aria-label="Close the music player">✕</button></div><div id="jamF"></div><p class="note">Plays while you’re on the street, pauses when you scroll on. Log in to Spotify for full songs.</p></div>
  <div class="ovl"><div class="wrap">
   <div><div class="status"><i></i>Taking on new projects and roles</div>
    <h1>I make brands<br><span class="rot" id="rot"><span class="on">move.</span><span>sell.</span><span>stand out.</span><span>unforgettable.</span></span></h1>
@@ -948,14 +950,14 @@ Promise.all(['videos.json','graphics.json','photos.json'].map(u=>fetch(u).then(r
  const initAudio=()=>{if(ac)return;try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
   master=ac.createGain();master.gain.value=0;master.connect(ac.destination);
   const rs=ac.createBufferSource();rs.buffer=noise(2);rs.loop=true;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1400;bp.Q.value=.5;const rg=ac.createGain();rg.gain.value=rainOn?.16:0;rainG=rg;rs.connect(bp).connect(rg).connect(master);rs.start();
-  eng=ac.createOscillator();eng.type='sawtooth';eng.frequency.value=48;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=320;engG=ac.createGain();engG.gain.value=.07;eng.connect(lp).connect(engG).connect(master);eng.start();
+  eng=ac.createOscillator();eng.type='sawtooth';eng.frequency.value=48;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=320;engG=ac.createGain();engG.gain.value=.07;engG.gain.value=.045;eng.connect(lp).connect(engG).connect(master);eng.start();
   const lfo=ac.createOscillator();lfo.frequency.value=14;const lg=ac.createGain();lg.gain.value=.03;lfo.connect(lg).connect(engG.gain);lfo.start()};
  const setSound=on=>{soundOn=on;$('snd').textContent=on?'🔊':'🔇';if(!ac)return;ac.resume&&ac.resume();master.gain.setTargetAtTime(on?.9:0,ac.currentTime,.25)};
  const beep=()=>{if(!ac||!soundOn)return;const t=ac.currentTime;[[0,.12],[.17,.22]].forEach(([d,l])=>{[440,554].forEach(f=>{const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.08,t+d+.01);g.gain.setValueAtTime(.08,t+d+l-.03);g.gain.linearRampToValueAtTime(0,t+d+l);o.connect(g).connect(master);o.start(t+d);o.stop(t+d+l+.02)})})};
  const thunder=()=>{if(!ac||!soundOn)return;const t=ac.currentTime+.35+Math.random()*.6,s=ac.createBufferSource();s.buffer=noise(3);const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=180;const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.9,t+.08);g.gain.exponentialRampToValueAtTime(.001,t+2.8);s.connect(f).connect(g).connect(master);s.start(t);s.stop(t+3)};
  const rev=()=>{if(!ac)return;const t=ac.currentTime;eng.frequency.cancelScheduledValues(t);eng.frequency.setValueAtTime(40,t);eng.frequency.linearRampToValueAtTime(120,t+.5);eng.frequency.linearRampToValueAtTime(70,t+1.1);eng.frequency.linearRampToValueAtTime(50,t+1.8)};
 
- import('./js/street.js?v=20261230b').then(m=>{
+ import('./js/street.js?v=20261230c').then(m=>{
   let curNext=null;
   const qf=new URLSearchParams(location.search).get('q');
   const s=m.startStreet(cv,{items:B,mobile:mob,onPick:go,quality:qf!=null&&/^[0-3]$/.test(qf)?+qf:null,onQuality:q=>{$('top').classList.toggle('lite',q<=1||mob)},
@@ -976,17 +978,28 @@ Promise.all(['videos.json','graphics.json','photos.json'].map(u=>fetch(u).then(r
    const where=pick==='auto'&&city?city+' · ':'';
    $('skyNow').textContent=pick==='auto'?`${where}${clock()}${w?' · '+w:''}`:`${names[t]}${r?' · rain':''}`;
    $('gateNow').textContent=`${city||'Lagos'} · ${clock()} · ${w||names[t].toLowerCase()}`;
-   document.querySelectorAll('.skyb [data-s]').forEach(b=>{const on=b.dataset.s===pick;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+   document.querySelectorAll('.skyb [data-s]').forEach(b=>{const k=b.dataset.s,on=k==='auto'?false:k===t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);if(k==='auto'){b.classList.toggle('live',pick==='auto');b.setAttribute('aria-pressed',pick==='auto')}});
    const rb=document.querySelector('.skyb [data-r]');rb.classList.toggle('on',r);rb.setAttribute('aria-pressed',r)};
   document.querySelectorAll('.skyb [data-s]').forEach(b=>b.onclick=()=>{pick=b.dataset.s;rainPick=null;apply()});
   document.querySelector('.skyb [data-r]').onclick=()=>{rainPick=!s.mood.rain;apply()};
   apply(true);setInterval(()=>{if(pick==='auto')apply()},60000);
   const codes=c=>c>=95?['storm',1]:c>=80?['showers',1]:c>=71&&c<=77||c>=85?['snow',1]:c>=51?['rain',1]:c>=45?['foggy',0]:c>=2?['cloudy',0]:['clear',0];
   fetch('https://get.geojs.io/v1/ip/geo.json').then(r=>r.json()).then(g=>{if(g.city)city=g.city;apply();return fetch(`https://api.open-meteo.com/v1/forecast?latitude=${(+g.latitude).toFixed(2)}&longitude=${(+g.longitude).toFixed(2)}&current=weather_code`)}).then(r=>r.json()).then(d=>{const[label,rain]=codes(d.current.weather_code);wx={label,rain:!!rain};apply()}).catch(()=>{});
-  /* music */
-  const jam=$('jam'),jp=$('jamP');
-  const openJam=on=>{jp.hidden=!on;jam.classList.toggle('on',on);if(on&&!$('jamF').firstChild){$('jamF').innerHTML='<iframe title="Hot Hits Naija on Spotify" src="https://open.spotify.com/embed/playlist/37i9dQZF1DWZCOSaet9tpB?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>'}if(on&&ac&&soundOn&&engG)engG.gain.setTargetAtTime(.025,ac.currentTime,.4)};
-  jam.onclick=()=>openJam(jp.hidden);$('jamX').onclick=()=>openJam(false);
+  /* music: clean Hot Hits Naija tracks, never the same song twice, plays while the street is on screen */
+  const TRK=['37BTNKEaW6aUvsKH3O2UUt','7hiRlw64LXcHpGAVJ6eUzv','36PS8XCemqmPvigIL8S40B','0kvKYB3JR9tGV4niaLf7gt','2SKuiB4czNhIdk8Ng0DoRn','5WTj1jVzufTuSzFMyjy60M','6kMwAwNJWywcboIgAMNrrd','6j6BUfZgqVTq7edXZuq4mG','4eoMiy8Cyo6r8OC3PUhQVr','6Ij5Y32zabDFN4C5QAJpeH','3BAX31tSxJHNbxcEh3Hjum','7KnCGA0gIxaBlLcqzcqwVZ','61gqqjEpcuuPgZBnONp8vb','29lRRXMfpgZCVKib8gFLEU','5Ca1fyuX04EKHCc8Cnb791','7aCW8Q337ACIFUmziqKGQd','0Q1bMs3xLQiDEeaneehdxv','2njWzPDRRhsXOUhiA42e62','1qObCJRmQydvmwO6Z0BMbK','0qlu7Te2J2BuAGFcwb3rjn','2aLQ89nVUJgLjn3tlmjaxN'];
+  const jam=$('jam'),jp=$('jamP');let ctl=null,ctlReady=null,mWant=false,mPlaying=false,mAuto=false,mOff=false,curT=null,ended=false;
+  const played=()=>{try{return JSON.parse(localStorage.getItem('tj-played')||'[]')}catch(e){return[]}};
+  const nextT=()=>{let p=played(),left=TRK.filter(t=>!p.includes(t)&&t!==curT);if(!left.length){p=curT?[curT]:[];left=TRK.filter(t=>t!==curT)}const t=left[Math.floor(Math.random()*left.length)];p.push(t);try{localStorage.setItem('tj-played',JSON.stringify(p.slice(-TRK.length)))}catch(e){}curT=t;return t};
+  const loadApi=()=>ctlReady||(ctlReady=new Promise(res=>{window.onSpotifyIframeApiReady=API=>{const el=document.createElement('div');$('jamF').appendChild(el);API.createController(el,{uri:'spotify:track:'+nextT(),width:'100%',height:152},c=>{ctl=c;c.addListener('playback_update',e=>{const d=e.data;mPlaying=!d.isPaused&&!d.isBuffering;jam.classList.toggle('on',mPlaying||!jp.hidden);if(!d.isPaused&&d.duration>0&&d.position>=d.duration-900&&!ended){ended=true;c.loadUri('spotify:track:'+nextT());setTimeout(()=>{c.play();ended=false},700)}});c.addListener('ready',()=>res(c))})};const sc=document.createElement('script');sc.src='https://open.spotify.com/embed/iframe-api/v1';sc.async=true;document.head.appendChild(sc)}));
+  const mStart=()=>{if(mOff)return;mWant=true;loadApi().then(c=>{if(mWant&&inView&&!document.hidden){c.play();mAuto=false}})};
+  const mPause=()=>{if(ctl&&mPlaying){ctl.pause();mAuto=true}};
+  const mResume=()=>{if(ctl&&mAuto&&!mOff){ctl.resume();mAuto=false}};
+  window.__music={pause:mPause,resume:mResume};
+  const openJam=on=>{jp.classList.toggle('show',on);jp.hidden=false;jam.classList.toggle('on',on||mPlaying);if(on){mOff=false;mStart()}};
+  jam.onclick=()=>openJam(!jp.classList.contains('show'));$('jamX').onclick=()=>openJam(false);
+  /* start on the visitor's first tap, click or key (browsers only allow sound after one) */
+  const firstGo=()=>{removeEventListener('pointerdown',firstGo,true);removeEventListener('keydown',firstGo,true);if(inView)mStart()};
+  addEventListener('pointerdown',firstGo,true);addEventListener('keydown',firstGo,true);
   /* controls */
   const act=(k,on)=>{if(k==='left'&&on)s.lane(-1);if(k==='right'&&on)s.lane(1);if(k==='boost')s.boost(on);if(k==='horn'&&on){s.horn();beep()}};
   document.querySelectorAll('.keys [data-k]').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();b.classList.add('on');act(k,true)});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>{b.classList.remove('on');if(k==='boost')act(k,false)}))});
@@ -998,8 +1011,8 @@ Promise.all(['videos.json','graphics.json','photos.json'].map(u=>fetch(u).then(r
   /* swipe to change lane on phones */
   let tx=0,ty=0;cv.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});cv.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)s.lane(dx<0?-1:1)},{passive:true});
   if(calm){setTimeout(()=>s.still(),600);return}
-  new IntersectionObserver(es=>{inView=es[0].isIntersecting;inView&&!document.hidden?s.start():s.stop();if(!inView&&ac&&soundOn)master.gain.setTargetAtTime(0,ac.currentTime,.3);else if(inView&&ac&&soundOn)master.gain.setTargetAtTime(.9,ac.currentTime,.3)},{threshold:.05}).observe(cv);
-  document.addEventListener('visibilitychange',()=>{document.hidden?s.stop():(cv.getBoundingClientRect().bottom>0&&s.start())});
+  new IntersectionObserver(es=>{inView=es[0].isIntersecting;inView&&!document.hidden?s.start():s.stop();inView&&!document.hidden?window.__music&&__music.resume():window.__music&&__music.pause();if(!inView&&ac&&soundOn)master.gain.setTargetAtTime(0,ac.currentTime,.3);else if(inView&&ac&&soundOn)master.gain.setTargetAtTime(.9,ac.currentTime,.3)},{threshold:.05}).observe(cv);
+  document.addEventListener('visibilitychange',()=>{document.hidden?(s.stop(),window.__music&&__music.pause()):(cv.getBoundingClientRect().bottom>0&&(s.start(),window.__music&&__music.resume()))});
   /* start screen, once per visit */
   const gate=$('gate');let seenGate=false;try{seenGate=sessionStorage.getItem('tj-gate')==='1'}catch(e){}
   const closeGate=(withSound)=>{gate.classList.add('off');try{sessionStorage.setItem('tj-gate','1')}catch(e){}if(withSound){initAudio();setSound(true);rev()}s.intro();setTimeout(()=>{s.horn();beep()},2600);removeEventListener('wheel',skipW);removeEventListener('touchmove',skipW)};
